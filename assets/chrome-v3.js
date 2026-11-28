@@ -39,6 +39,7 @@
       <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
       <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
       <a href="classes.html"${cur('classes')}>Classes</a>
+      <a href="schedule.html"${cur('schedule')}>Schedule</a>
       <a href="private-lessons.html"${cur('private')}>Private Lessons</a>
       <a href="spark-camp.html"${cur('spark-camp')}>Summer Camp</a>
       <div class="mobile-menu-eye">More</div>
