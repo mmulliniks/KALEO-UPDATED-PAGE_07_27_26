@@ -5,20 +5,42 @@
 
   // ---------- NAV ----------
   const cur = (name) => page === name ? ' class="current"' : '';
+  const progCur = ['kaleo-kids','kazoo','songwriters','classes','private'].includes(page);
+  const ddStyle = document.createElement('style');
+  ddStyle.textContent = `
+.nav-dd{position:relative;display:flex;align-items:center}
+.nav-dd-trigger svg{margin-left:3px;vertical-align:middle;transition:transform .2s}
+.nav-dd:hover .nav-dd-trigger svg,.nav-dd:focus-within .nav-dd-trigger svg{transform:rotate(180deg)}
+.nav-dd-menu{position:absolute;top:100%;left:-18px;min-width:190px;padding:22px 0 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav-dd-menu::before{content:'';position:absolute;top:14px;left:0;right:0;bottom:0;background:oklch(13% 0.018 260 / 0.97);border:1px solid oklch(28% 0.02 260 / 0.8);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:-1}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:none}
+.nav-dd-menu a{display:block;padding:9px 20px;white-space:nowrap;z-index:1}
+.nav-dd-menu a:first-child{margin-top:6px}
+.nav-dd-menu a:last-child{margin-bottom:8px}
+.nav-dd-menu a::after{display:none}
+@media (max-width:960px){.nav-dd{display:none}}
+`;
+  document.head.appendChild(ddStyle);
   const navHTML = `
   <nav class="nav" id="nav">
     <div class="nav-inner">
       <a class="nav-logo" href="index.html"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="nav-logo-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
       <div class="nav-links">
-        <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
-        <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
-        <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
-        <a href="classes.html"${cur('classes')}>Classes</a>
+        <div class="nav-dd">
+          <a class="nav-dd-trigger${progCur?' current':''}" href="classes.html" aria-haspopup="true">Programs <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
+            <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
+            <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
+            <a href="private-lessons.html"${cur('private')}>Lessons</a>
+            <a href="classes.html"${cur('classes')}>All classes</a>
+          </div>
+        </div>
         <a href="schedule.html"${cur('schedule')}>Schedule</a>
-        <a href="private-lessons.html"${cur('private')}>Lessons</a>
         <a href="spark-camp.html"${cur('spark-camp')}>Camp</a>
         <a href="about.html"${cur('about')}>About</a>
         <a href="faq.html"${cur('faq')}>FAQ</a>
+  <a href="give.html"${cur('give')}>Give</a>
         <a class="nav-cta" href="enroll.html">Enroll</a>
       </div>
     </div>
@@ -45,6 +67,7 @@
       <div class="mobile-menu-eye">More</div>
       <a href="about.html"${cur('about')}>About</a>
       <a href="faq.html"${cur('faq')}>FAQ</a>
+  <a href="give.html"${cur('give')}>Give</a>
       <a class="mobile-menu-cta" href="enroll.html">Enroll \u2192</a>
     </div>
   </div>`;
@@ -72,6 +95,7 @@
           <h4>More</h4>
           <a href="about.html">About</a>
           <a href="faq.html">FAQ</a>
+  <a href="give.html">Give</a>
           <a href="enroll.html">Enroll</a>
           <a href="https://abide.community/branches/kaleo-arts/" target="_blank" rel="noopener">Donate</a>
           <a href="https://g.page/r/CQpWBNSkI0EwEBM/review" target="_blank" rel="noopener">Leave a Review</a>
@@ -224,7 +248,7 @@
       updateParallax();
     }
 
-    if (window.__page !== 'share') { initEarlyBirdPopup(); initFallPopup(); initJanPopup(); }
+    if (window.__page !== 'share') { initEarlyBirdPopup(); initFallPopup(); initGivePopup(); }
   }
 
 
@@ -299,6 +323,69 @@
   // ---------- January registration popup ----------
   // Announces that the January class schedule opens for registration Dec 1.
   // Auto-expires after Dec 1 (Pacific).
+  function initGivePopup(){
+    var DEADLINE = new Date('2026-12-03T00:00:00-08:00'); // midnight Pacific, Dec 3 (live through Dec 2, Giving Tuesday is Dec 1)
+    var STORAGE_KEY = 'kaleo-give-popup-dismissed-2026-12-02';
+    var SESSION_KEY = 'kaleo-give-popup-seen-session';
+    if (Date.now() >= DEADLINE.getTime()) return;
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch (e) { /* localStorage unavailable (private mode etc) — show anyway */ }
+    try {
+      // Already shown once this site visit (this tab) — don't show again on other pages.
+      if (sessionStorage.getItem(SESSION_KEY)) return;
+    } catch (e) { /* sessionStorage unavailable — show anyway */ }
+
+    var html = ''
+      + '<div class="eb-popup-backdrop" id="give-popup-backdrop" aria-hidden="true">'
+      +   '<div class="eb-popup" role="dialog" aria-modal="true" aria-labelledby="give-popup-title">'
+      +     '<button class="eb-popup-close" id="give-popup-close" aria-label="Close">&times;</button>'
+      +     '<picture class="eb-popup-photo">'
+      +       '<source srcset="assets/img/eb-popup.webp" type="image/webp"/>'
+      +       '<img src="assets/img/eb-popup.jpg" width="920" height="336" alt="Kaleo Kids performers cheering on stage with scarves raised and mics in hand"/>'
+      +     '</picture>'
+      +     '<div class="eb-popup-body-wrap">'
+      +       '<span class="eb-popup-eyebrow">§ Giving Tuesday</span>'
+      +       '<h2 class="eb-popup-title" id="give-popup-title"><span style="display:block; font-size:1.35em; line-height:1.08; margin-bottom:10px;">Every child is creative.</span><em>Help keep the arts within reach this Giving Tuesday.</em></h2>'
+      +       '<p style="margin:0 0 18px; line-height:1.5;">1,000+ kids a week in Pontiac Public Schools, plus scholarships for any family in need. Your gift is tax-deductible.</p>'
+      +       '<div class="eb-popup-actions">'
+      +         '<a class="btn btn-primary" href="https://form-renderer-app.donorperfect.io/give/abide-ministries-inc/kaleo-arts" target="_blank" rel="noopener" onclick="document.getElementById(\'give-popup-close\').click();">Give now</a>'
+      +         '<a class="give-popup-more" href="give.html" onclick="document.getElementById(\'give-popup-close\').click();" style="align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.85;">Learn more</a>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>';
+    var gst = document.createElement('style');
+    gst.textContent = '@media (max-width:600px){#give-popup-backdrop .eb-popup{max-height:78vh;overflow-y:auto}#give-popup-backdrop .eb-popup-photo{height:84px}#give-popup-backdrop .eb-popup-photo img{height:84px;width:100%;object-fit:cover;object-position:center 30%}#give-popup-title span{font-size:1.05em !important;margin-bottom:6px !important}#give-popup-backdrop .eb-popup-close{width:44px;height:44px;font-size:28px}#give-popup-backdrop .eb-popup-actions{gap:18px;align-items:center}}';
+    document.head.appendChild(gst);
+    document.body.insertAdjacentHTML('beforeend', html);
+
+    var backdrop = document.getElementById('give-popup-backdrop');
+    var closeBtn = document.getElementById('give-popup-close');
+
+    function dismiss(){
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    }
+    function show(){
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+    }
+
+    closeBtn.addEventListener('click', dismiss);
+    backdrop.addEventListener('click', function(e){ if (e.target === backdrop) dismiss(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) dismiss();
+    });
+
+    setTimeout(show, 6000);
+  }
+
+
   function initJanPopup(){
     var DEADLINE = new Date('2026-12-02T00:00:00-08:00'); // midnight Pacific, Dec 2 (live through Dec 1)
     var STORAGE_KEY = 'kaleo-jan-popup-dismissed-2026-12-01';
