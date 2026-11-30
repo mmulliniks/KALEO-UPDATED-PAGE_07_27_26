@@ -356,7 +356,7 @@
       +   '</div>'
       + '</div>';
     var gst = document.createElement('style');
-    gst.textContent = '@media (max-width:600px){#give-popup-backdrop .eb-popup{max-height:78vh;overflow-y:auto}#give-popup-backdrop .eb-popup-photo img{height:84px;width:100%;object-fit:cover;object-position:center 30%}#give-popup-title span{font-size:1.05em !important;margin-bottom:6px !important}#give-popup-backdrop .eb-popup-close{width:44px;height:44px;font-size:28px}#give-popup-backdrop .eb-popup-actions{gap:18px;align-items:center}}';
+    gst.textContent = '@media (max-width:600px){#give-popup-backdrop .eb-popup{max-height:78vh;overflow-y:auto}#give-popup-backdrop .eb-popup-photo{height:84px}#give-popup-backdrop .eb-popup-photo img{height:84px;width:100%;object-fit:cover;object-position:center 30%}#give-popup-title span{font-size:1.05em !important;margin-bottom:6px !important}#give-popup-backdrop .eb-popup-close{width:44px;height:44px;font-size:28px}#give-popup-backdrop .eb-popup-actions{gap:18px;align-items:center}}';
     document.head.appendChild(gst);
     document.body.insertAdjacentHTML('beforeend', html);
 
