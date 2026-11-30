@@ -347,7 +347,7 @@
       +     '<div class="eb-popup-body-wrap">'
       +       '<span class="eb-popup-eyebrow">§ Giving Tuesday</span>'
       +       '<h2 class="eb-popup-title" id="give-popup-title"><span style="display:block; font-size:1.35em; line-height:1.08; margin-bottom:10px;">Every child is creative.</span><em>Help keep the arts within reach this Giving Tuesday.</em></h2>'
-      +       '<p style="margin:0 0 18px; line-height:1.5;">1,000+ kids a week in Pontiac Public Schools, plus scholarships for any family in need. Your gift is tax-deductible.</p>'
+      +       '<p style="margin:0 0 18px; line-height:1.5;">650+ kids a week in Pontiac Public Schools, plus scholarships for any family in need. Your gift is tax-deductible.</p>'
       +       '<div class="eb-popup-actions">'
       +         '<a class="btn btn-primary" href="https://form-renderer-app.donorperfect.io/give/abide-ministries-inc/kaleo-arts" target="_blank" rel="noopener" onclick="document.getElementById(\'give-popup-close\').click();">Give now</a>'
       +         '<a class="give-popup-more" href="give.html" onclick="document.getElementById(\'give-popup-close\').click();" style="align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.85;">Learn more</a>'
