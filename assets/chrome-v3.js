@@ -346,15 +346,18 @@
       +     '</picture>'
       +     '<div class="eb-popup-body-wrap">'
       +       '<span class="eb-popup-eyebrow">§ Giving Tuesday</span>'
-      +       '<h2 class="eb-popup-title" id="give-popup-title"><span style="display:block; font-size:1.35em; line-height:1.08; margin-bottom:10px;">Every week, 1,000+ kids in Pontiac Public Schools get the arts.</span><em>Help keep it going this Giving Tuesday.</em></h2>'
-      +       '<p style="margin:0 0 18px; line-height:1.5;">Your gift funds arts programming in Pontiac schools and scholarships for Kaleo after-school classes. $1,600 gives one child a full year, including summer camp. 30% of all Kaleo revenue goes to nonprofit work in our community. Gifts are tax-deductible through Abide Ministries.</p>'
+      +       '<h2 class="eb-popup-title" id="give-popup-title"><span style="display:block; font-size:1.35em; line-height:1.08; margin-bottom:10px;">Every kid is creative.</span><em>Help keep the arts within reach this Giving Tuesday.</em></h2>'
+      +       '<p style="margin:0 0 18px; line-height:1.5;">1,000+ kids a week in Pontiac Public Schools, plus scholarships for any family in need. Your gift is tax-deductible.</p>'
       +       '<div class="eb-popup-actions">'
       +         '<a class="btn btn-primary" href="https://form-renderer-app.donorperfect.io/give/abide-ministries-inc/kaleo-arts" target="_blank" rel="noopener" onclick="document.getElementById(\'give-popup-close\').click();">Give now</a>'
-      +         '<a class="btn btn-secondary" href="give.html" onclick="document.getElementById(\'give-popup-close\').click();">Learn more</a>'
+      +         '<a class="give-popup-more" href="give.html" onclick="document.getElementById(\'give-popup-close\').click();" style="align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.85;">Learn more</a>'
       +       '</div>'
       +     '</div>'
       +   '</div>'
       + '</div>';
+    var gst = document.createElement('style');
+    gst.textContent = '@media (max-width:600px){#give-popup-backdrop .eb-popup{max-height:78vh;overflow-y:auto}#give-popup-backdrop .eb-popup-photo img{height:84px;width:100%;object-fit:cover;object-position:center 30%}#give-popup-title span{font-size:1.05em !important;margin-bottom:6px !important}#give-popup-backdrop .eb-popup-close{width:44px;height:44px;font-size:28px}#give-popup-backdrop .eb-popup-actions{gap:18px;align-items:center}}';
+    document.head.appendChild(gst);
     document.body.insertAdjacentHTML('beforeend', html);
 
     var backdrop = document.getElementById('give-popup-backdrop');
@@ -379,7 +382,7 @@
       if (e.key === 'Escape' && backdrop.classList.contains('open')) dismiss();
     });
 
-    setTimeout(show, 3500);
+    setTimeout(show, 6000);
   }
 
 
