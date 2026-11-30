@@ -97,7 +97,6 @@
           <a href="faq.html">FAQ</a>
   <a href="give.html">Give</a>
           <a href="enroll.html">Enroll</a>
-          <a href="https://abide.community/branches/kaleo-arts/" target="_blank" rel="noopener">Donate</a>
           <a href="https://g.page/r/CQpWBNSkI0EwEBM/review" target="_blank" rel="noopener">Leave a Review</a>
           <a href="share.html">Share the Invitation</a>
         </div>
