@@ -5,17 +5,38 @@
 
   // ---------- NAV ----------
   const cur = (name) => page === name ? ' class="current"' : '';
+  const progCur = ['kaleo-kids','kazoo','songwriters','classes','private'].includes(page);
+  const ddStyle = document.createElement('style');
+  ddStyle.textContent = `
+.nav-dd{position:relative;display:flex;align-items:center}
+.nav-dd-trigger svg{margin-left:3px;vertical-align:middle;transition:transform .2s}
+.nav-dd:hover .nav-dd-trigger svg,.nav-dd:focus-within .nav-dd-trigger svg{transform:rotate(180deg)}
+.nav-dd-menu{position:absolute;top:100%;left:-18px;min-width:190px;padding:22px 0 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav-dd-menu::before{content:'';position:absolute;top:14px;left:0;right:0;bottom:0;background:oklch(13% 0.018 260 / 0.97);border:1px solid oklch(28% 0.02 260 / 0.8);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:-1}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:none}
+.nav-dd-menu a{display:block;padding:9px 20px;white-space:nowrap;z-index:1}
+.nav-dd-menu a:first-child{margin-top:6px}
+.nav-dd-menu a:last-child{margin-bottom:8px}
+.nav-dd-menu a::after{display:none}
+@media (max-width:960px){.nav-dd{display:none}}
+`;
+  document.head.appendChild(ddStyle);
   const navHTML = `
   <nav class="nav" id="nav">
     <div class="nav-inner">
       <a class="nav-logo" href="index.html"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="nav-logo-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
       <div class="nav-links">
-        <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
-        <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
-        <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
-        <a href="classes.html"${cur('classes')}>Classes</a>
+        <div class="nav-dd">
+          <a class="nav-dd-trigger${progCur?' current':''}" href="classes.html" aria-haspopup="true">Programs <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <div class="nav-dd-menu">
+            <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
+            <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
+            <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
+            <a href="private-lessons.html"${cur('private')}>Lessons</a>
+            <a href="classes.html"${cur('classes')}>All classes</a>
+          </div>
+        </div>
         <a href="schedule.html"${cur('schedule')}>Schedule</a>
-        <a href="private-lessons.html"${cur('private')}>Lessons</a>
         <a href="spark-camp.html"${cur('spark-camp')}>Camp</a>
         <a href="about.html"${cur('about')}>About</a>
         <a href="faq.html"${cur('faq')}>FAQ</a>
