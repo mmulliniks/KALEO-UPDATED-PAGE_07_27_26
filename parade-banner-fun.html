@@ -15,7 +15,7 @@ let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#5a2fd6'); g.addColorSt
 g=x.createRadialGradient(1000,900,0,1000,900,2800); g.addColorStop(0,'rgba(255,255,255,.30)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
 // spotlight beams
 for(const b of [[1500,-50,-300],[3300,-50,150],[5200,-50,-120],[6700,-50,260]]){x.save(); x.globalAlpha=.10; x.fillStyle='#fff'; x.beginPath(); x.moveTo(b[0]-40,b[1]); x.lineTo(b[0]+40,b[1]); x.lineTo(b[0]+b[2]+420,H); x.lineTo(b[0]+b[2]-420,H); x.closePath(); x.fill(); x.restore();}
-let s=9; const rnd=()=>(s=(s*16807)%2147483647)/2147483647; const inText=(px,py,m=0)=>(px>1700-m&&px<7000+m&&py>420-m&&py<2200+m)||(px<1750+m&&py>1500-m&&py<2000+m);
+let s=9; const rnd=()=>(s=(s*16807)%2147483647)/2147483647; const inText=(px,py,m=0)=>(px>1450-m&&px<7000+m&&py>420-m&&py<2200+m)||(px<1650+m&&py>1500-m&&py<2000+m);
 const cols=['#ffd23d','#3ddcff','#3ddc84','#ffffff','#ff9ad1','#a5f3ff','#ffb347'];
 for(let i=0;i<420;i++){const px=rnd()*W,py=rnd()*H,r=14+rnd()*40,col=cols[Math.floor(rnd()*cols.length)],t=rnd(); const hid=inText(px,py); x.save(); x.translate(px,py); x.rotate(rnd()*6.28); x.globalAlpha=hid?.18:.55+rnd()*.4; x.fillStyle=col; if(t<.45){x.beginPath(); x.arc(0,0,r,0,7); x.fill();} else if(t<.8){x.fillRect(-r*1.2,-r*.45,r*2.4,r*.9);} else {x.strokeStyle=col; x.lineWidth=r*.4; x.lineCap='round'; x.beginPath(); x.moveTo(-r*1.4,0); x.bezierCurveTo(-r*.5,-r*1.2,r*.5,r*1.2,r*1.4,0); x.stroke();} x.restore();}
 function spark(cx,cy,r,col,a){x.save(); x.globalAlpha=a; x.fillStyle=col; x.beginPath(); for(let k=0;k<8;k++){const ang=k*Math.PI/4, rr=k%2?r*.22:r; x.lineTo(cx+Math.cos(ang-Math.PI/2)*rr,cy+Math.sin(ang-Math.PI/2)*rr);} x.closePath(); x.fill(); x.restore();}
@@ -24,16 +24,15 @@ let n=0; while(n<40){const fx=rnd()*W,fy=300+rnd()*1900,fr=60+rnd()*150; if(inTe
 const fc=['#ffd23d','#3ddcff','#ffffff','#3ddc84','#ff9ad1']; x.lineWidth=14; x.strokeStyle='#2a1466'; let fi=0;
 for(let sx=-100;sx<W+200;sx+=1200){const p0=[sx,60],p1=[sx+600,230],p2=[sx+1200,60]; x.beginPath(); x.moveTo(p0[0],p0[1]); x.quadraticCurveTo(p1[0],p1[1],p2[0],p2[1]); x.stroke(); for(let t=.07;t<.98;t+=.1){const u=1-t,ax=u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],ay=u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]; const bx=ax+100,by=ay+8; x.fillStyle=fc[fi++%fc.length]; x.beginPath(); x.moveTo(ax-10,ay); x.lineTo(bx+10,by); x.lineTo(ax+45,ay+190); x.closePath(); x.fill();}}
 const img=await new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src='assets/img/logo-kaleo-mark.png';});
-x.fillStyle='#fff8ea'; x.shadowColor='rgba(30,10,80,.4)'; x.shadowBlur=60; x.shadowOffsetY=24; x.beginPath(); x.arc(850,900,640,0,7); x.fill(); x.shadowColor='transparent';
-const lh=720, lw=lh*img.width/img.height; x.drawImage(img,850-lw/2,900-lh/2,lw,lh);
+x.fillStyle='#fff8ea'; x.shadowColor='rgba(30,10,80,.4)'; x.shadowBlur=60; x.shadowOffsetY=24; x.beginPath(); x.arc(830,900,560,0,7); x.fill(); x.shadowColor='transparent';
+const lh=630, lw=lh*img.width/img.height; x.drawImage(img,830-lw/2,900-lh/2,lw,lh);
 function txt(t,f,px,py,c){x.font=f; x.fillStyle='rgba(30,10,80,.55)'; x.fillText(t,px+14,py+16); x.fillStyle=c; x.fillText(t,px,py);}
-x.font='260px "DM Serif Display"'; const kw=x.measureText('Kaleo ').width; x.font='italic 260px "DM Serif Display"'; const aw=x.measureText('Arts').width; const wx=850-(kw+aw)/2; txt('Kaleo ','260px "DM Serif Display"',wx,1850,'#ffffff'); txt('Arts','italic 260px "DM Serif Display"',wx+kw,1850,'#ffd23d');
-const X0=1800, maxW=W-260-X0;
+x.font='260px "DM Serif Display"'; const kw=x.measureText('Kaleo ').width; x.font='italic 260px "DM Serif Display"'; const aw=x.measureText('Arts').width; const wx=830-(kw+aw)/2; txt('Kaleo ','260px "DM Serif Display"',wx,1850,'#ffffff'); txt('Arts','italic 260px "DM Serif Display"',wx+kw,1850,'#ffd23d');
+const X0=1550, maxW=W-260-X0;
 let fs=800; x.font=fs+'px "DM Serif Display"'; const p1='Sing. Dance. ', p2='Act.'; let w1=x.measureText(p1).width; x.font='italic '+fs+'px "DM Serif Display"'; let w2=x.measureText(p2).width; fs=Math.floor(fs*maxW/(w1+w2));
-x.font=fs+'px "DM Serif Display"'; w1=x.measureText(p1).width; txt(p1,fs+'px "DM Serif Display"',X0,1080,'#ffffff'); txt(p2,'italic '+fs+'px "DM Serif Display"',X0+w1,1080,'#ffd23d');
-txt('& so much more.','italic 340px "DM Serif Display"',X0,1460,'#fff0b8');
-const T1=280,T2=310; x.font='500 '+T1+'px "Space Grotesk"'; const t1='Enroll today at', t1w=x.measureText(t1).width; x.font='700 '+T2+'px "Space Grotesk"'; const t2='kaleoarts.org', t2w=x.measureText(t2).width;
-const gap=120,padx=170, ph=500, py0=1640, base=py0+ph/2+0.34*T2; txt(t1,'500 '+T1+'px "Space Grotesk"',X0,base,'#ffffff'); const px0=X0+t1w+gap;
+x.font=fs+'px "DM Serif Display"'; w1=x.measureText(p1).width; txt(p1,fs+'px "DM Serif Display"',X0,1120,'#ffffff'); txt(p2,'italic '+fs+'px "DM Serif Display"',X0+w1,1120,'#ffd23d');
+const T1=335,T2=370; x.font='500 '+T1+'px "Space Grotesk"'; const t1='Enroll today at', t1w=x.measureText(t1).width; x.font='700 '+T2+'px "Space Grotesk"'; const t2='kaleoarts.org', t2w=x.measureText(t2).width;
+const gap=140,padx=200, ph=600, py0=1500, base=py0+ph/2+0.34*T2; txt(t1,'500 '+T1+'px "Space Grotesk"',X0,base,'#ffffff'); const px0=X0+t1w+gap;
 x.shadowColor='rgba(30,10,80,.45)'; x.shadowBlur=40; x.shadowOffsetY=18; x.fillStyle='#ffd23d'; x.beginPath(); x.roundRect(px0,py0,t2w+2*padx,ph,ph/2); x.fill(); x.shadowColor='transparent'; x.fillStyle='#2a1466'; x.font='700 '+T2+'px "Space Grotesk"'; x.fillText(t2,px0+padx,base);
 document.getElementById('st').textContent='Ready. Click the button to download the full-size PNG.';
 document.getElementById('dl').onclick=function(){cv.toBlob(function(b){const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='kaleo-parade-banner-allseason-2x6ft-7200x2400.png'; document.body.appendChild(a); a.click();},'image/png');};
