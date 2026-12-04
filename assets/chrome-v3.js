@@ -247,7 +247,7 @@
       updateParallax();
     }
 
-    if (window.__page !== 'share') { initEarlyBirdPopup(); initFallPopup(); initGivePopup(); }
+    if (window.__page !== 'share') { initEarlyBirdPopup(); initFallPopup(); initGivePopup(); initPromoPopup(); }
   }
 
 
@@ -436,6 +436,76 @@
 
     closeBtn.addEventListener('click', dismiss);
     dismissBtn.addEventListener('click', dismiss);
+    backdrop.addEventListener('click', function(e){ if (e.target === backdrop) dismiss(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && backdrop.classList.contains('open')) dismiss();
+    });
+
+    setTimeout(show, 3500);
+  }
+
+  // ---------- Winter & Spring promotion popup ----------
+  // Announces the stack-classes promotion (20% off every added class).
+  // Shows once per tab session until dismissed; auto-expires after Jan 4, 2027 (Pacific).
+  function initPromoPopup(){
+    var DEADLINE = new Date('2027-01-05T00:00:00-08:00'); // midnight Pacific, Jan 5 (live through Jan 4)
+    var STORAGE_KEY = 'kaleo-promo-popup-dismissed-2026-winter';
+    var SESSION_KEY = 'kaleo-promo-popup-seen-session';
+    if (Date.now() >= DEADLINE.getTime()) return;
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch (e) { /* localStorage unavailable (private mode etc) — show anyway */ }
+    try {
+      if (sessionStorage.getItem(SESSION_KEY)) return;
+    } catch (e) { /* sessionStorage unavailable — show anyway */ }
+
+    var html = ''
+      + '<div class="eb-popup-backdrop" id="promo-popup-backdrop" aria-hidden="true">'
+      +   '<div class="eb-popup" role="dialog" aria-modal="true" aria-labelledby="promo-popup-title">'
+      +     '<button class="eb-popup-close" id="promo-popup-close" aria-label="Close">&times;</button>'
+      +     '<picture class="eb-popup-photo">'
+      +       '<source srcset="assets/img/eb-popup.webp" type="image/webp"/>'
+      +       '<img src="assets/img/eb-popup.jpg" width="920" height="336" alt="Kaleo Kids performers cheering on stage with scarves raised and mics in hand"/>'
+      +     '</picture>'
+      +     '<div class="eb-popup-body-wrap">'
+      +       '<span class="eb-popup-eyebrow">§ Winter &amp; Spring session</span>'
+      +       '<h2 class="eb-popup-title" id="promo-popup-title"><span style="display:block; font-size:1.5em; line-height:1.05; margin-bottom:10px;">Stack classes, save 20%.</span><em>Registration is open for January.</em></h2>'
+      +       '<p class="eb-popup-body">Our special promotional rate this session: <strong>20% off every class you add</strong>. More Kaleo for your whole family!</p>'
+      +       '<div class="eb-popup-actions">'
+      +         '<a class="btn btn-primary" href="schedule.html" id="promo-popup-view">View the schedule'
+      +           '<svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>'
+      +         '</a>'
+      +         '<button class="btn btn-secondary" id="promo-popup-dismiss">Maybe later</button>'
+      +       '</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>';
+    var pst = document.createElement('style');
+    pst.textContent = '@media (max-width:600px){#promo-popup-backdrop .eb-popup{max-height:78vh;overflow-y:auto}#promo-popup-backdrop .eb-popup-photo{height:84px}#promo-popup-backdrop .eb-popup-photo img{height:84px;width:100%;object-fit:cover;object-position:center 30%}#promo-popup-title span{font-size:1.15em !important;margin-bottom:6px !important}#promo-popup-backdrop .eb-popup-close{width:44px;height:44px;font-size:28px}}';
+    document.head.appendChild(pst);
+    document.body.insertAdjacentHTML('beforeend', html);
+
+    var backdrop = document.getElementById('promo-popup-backdrop');
+    var closeBtn = document.getElementById('promo-popup-close');
+    var dismissBtn = document.getElementById('promo-popup-dismiss');
+    var viewBtn = document.getElementById('promo-popup-view');
+
+    function dismiss(){
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    }
+    function show(){
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+    }
+
+    closeBtn.addEventListener('click', dismiss);
+    dismissBtn.addEventListener('click', dismiss);
+    viewBtn.addEventListener('click', dismiss);
     backdrop.addEventListener('click', function(e){ if (e.target === backdrop) dismiss(); });
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape' && backdrop.classList.contains('open')) dismiss();
