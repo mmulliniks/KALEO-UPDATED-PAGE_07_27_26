@@ -471,6 +471,7 @@
       +       '<span class="eb-popup-eyebrow">§ Winter &amp; Spring session</span>'
       +       '<h2 class="eb-popup-title" id="promo-popup-title"><span style="display:block; font-size:1.5em; line-height:1.05; margin-bottom:10px;">Stack classes, save 20%.</span><em>Registration is open for January.</em></h2>'
       +       '<p class="eb-popup-body">Our special promotional rate this session: <strong>20% off every class you add</strong>. More Kaleo for your whole family!</p>'
+      +       '<p class="eb-popup-fine" style="margin:-6px 0 18px; font-size:12px; line-height:1.45; opacity:.7;">Your highest-priced class is full price; every class after that is 20% off. Discount does not apply to private lessons, semi-private lessons, art classes, camps, registration fees or other non-tuition fees.</p>'
       +       '<div class="eb-popup-actions">'
       +         '<a class="btn btn-primary" href="schedule.html" id="promo-popup-view">View the schedule'
       +           '<svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>'
