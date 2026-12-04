@@ -446,9 +446,9 @@
 
   // ---------- Winter & Spring promotion popup ----------
   // Announces the stack-classes promotion (20% off every added class).
-  // Shows once per tab session until dismissed; auto-expires after Jan 4, 2027 (Pacific).
+  // Shows once per tab session until dismissed; auto-expires after Jan 17, 2027 (Pacific).
   function initPromoPopup(){
-    var DEADLINE = new Date('2027-01-05T00:00:00-08:00'); // midnight Pacific, Jan 5 (live through Jan 4)
+    var DEADLINE = new Date('2027-01-18T00:00:00-08:00'); // midnight Pacific, Jan 18 (live through Jan 17, end of 2nd week of classes)
     var STORAGE_KEY = 'kaleo-promo-popup-dismissed-2026-winter';
     var SESSION_KEY = 'kaleo-promo-popup-seen-session';
     if (Date.now() >= DEADLINE.getTime()) return;
