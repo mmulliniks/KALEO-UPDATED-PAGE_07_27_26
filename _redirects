@@ -1,3 +1,7 @@
+# TEMPORARY: Enroll page is being rebuilt. Send Enroll to Classes. Remove these two lines when the new Enroll page is ready.
+/enroll       /classes   302!
+/enroll.html  /classes   302!
+
 /kaleokids    /kaleo-kids   301
 /spark        /spark-camp   301
 /music        /             301
