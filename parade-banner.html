@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Kaleo parade banner (2x6 ft)</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:24px;background:#0b1f4d;color:#fff;font-family:sans-serif}canvas{width:100%;height:auto;display:block;border-radius:8px}button{margin:18px 0;padding:16px 28px;font-size:20px;font-weight:700;border:0;border-radius:999px;background:#ffc23d;color:#0b1f4d;cursor:pointer}p{opacity:.8}</style></head>
+<body>
+<button id="dl">Download PNG (7200 x 2400, 2 ft x 6 ft at 100 dpi)</button>
+<p id="st">Drawing banner...</p>
+<canvas id="cv" width="7200" height="2400"></canvas>
+<script>
+(async function(){
+await document.fonts.load('700px "DM Serif Display"'); await document.fonts.load('italic 300px "DM Serif Display"'); await document.fonts.load('700 200px "Space Grotesk"'); await document.fonts.load('500 200px "Space Grotesk"');
+const W=7200,H=2400; const cv=document.getElementById('cv'); const x=cv.getContext('2d');
+let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#1d4fc4'); g.addColorStop(.55,'#1685d6'); g.addColorStop(1,'#16b4d8'); x.fillStyle=g; x.fillRect(0,0,W,H);
+g=x.createRadialGradient(1200,900,0,1200,900,2600); g.addColorStop(0,'rgba(255,255,255,.28)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+let s=5; const rnd=()=>(s=(s*16807)%2147483647)/2147483647; const inText=(px,py,m=0)=>(px>1450-m&&px<7000+m&&py>380-m&&py<2200+m)||(px<1650+m&&py>1500-m&&py<2000+m);
+for(let i=0;i<260;i++){const px=rnd()*W,py=rnd()*H,r=10+rnd()*48; x.globalAlpha=(inText(px,py)?.12:.35)+rnd()*(inText(px,py)?.1:.5); x.fillStyle='#fff'; x.beginPath(); x.arc(px,py,r,0,7); x.fill();} x.globalAlpha=1;
+function flake(cx,cy,r,a){x.save(); x.translate(cx,cy); x.strokeStyle='rgba(255,255,255,'+a+')'; x.lineWidth=r/9; x.lineCap='round'; for(let k=0;k<6;k++){x.rotate(Math.PI/3); x.beginPath(); x.moveTo(0,0); x.lineTo(0,-r); x.moveTo(0,-r*.55); x.lineTo(r*.22,-r*.78); x.moveTo(0,-r*.55); x.lineTo(-r*.22,-r*.78); x.stroke();} x.restore();}
+let n=0; while(n<34){const fx=rnd()*W,fy=250+rnd()*1900,fr=70+rnd()*150; if(inText(fx,fy,fr)) continue; flake(fx,fy,fr,.5+rnd()*.4); n++;}
+x.fillStyle='#fff'; x.beginPath(); x.moveTo(0,H); x.lineTo(0,2300); for(let px=0;px<=W;px+=100){x.lineTo(px,2300+Math.sin(px/260)*28+Math.sin(px/90)*10);} x.lineTo(W,H); x.closePath(); x.fill();
+const lc=['#ffc23d','#ff4d4d','#3ddc84','#4fd8ff','#ff8a3d']; x.lineWidth=14; x.strokeStyle='#0b1f4d'; let bi=0; const bulbs=[];
+for(let sx=-100;sx<W+200;sx+=1200){const p0=[sx,70],p1=[sx+600,250],p2=[sx+1200,70]; x.beginPath(); x.moveTo(p0[0],p0[1]); x.quadraticCurveTo(p1[0],p1[1],p2[0],p2[1]); x.stroke(); for(let t=.08;t<1;t+=.2){const u=1-t; bulbs.push([u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0], u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]]);}}
+for(const b of bulbs){const bx=b[0],by=b[1]; const c=lc[bi++%lc.length]; const gl=x.createRadialGradient(bx,by+40,0,bx,by+40,150); gl.addColorStop(0,c+'cc'); gl.addColorStop(1,c+'00'); x.fillStyle=gl; x.fillRect(bx-160,by-110,320,320); x.fillStyle='#0b1f4d'; x.fillRect(bx-18,by-8,36,40); x.fillStyle=c; x.beginPath(); x.ellipse(bx,by+72,36,56,0,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.65)'; x.beginPath(); x.ellipse(bx-12,by+55,9,18,0,0,7); x.fill();}
+const img=await new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src='assets/img/logo-kaleo-mark.png';});
+x.fillStyle='#fff8ea'; x.shadowColor='rgba(8,25,80,.35)'; x.shadowBlur=60; x.shadowOffsetY=24; x.beginPath(); x.arc(830,880,560,0,7); x.fill(); x.shadowColor='transparent';
+const lh=630, lw=lh*img.width/img.height; x.drawImage(img,830-lw/2,880-lh/2,lw,lh);
+function txt(t,f,px,py,c){x.font=f; x.fillStyle='rgba(8,25,80,.55)'; x.fillText(t,px+14,py+16); x.fillStyle=c; x.fillText(t,px,py);}
+x.font='260px "DM Serif Display"'; const kw=x.measureText('Kaleo ').width; x.font='italic 260px "DM Serif Display"'; const aw=x.measureText('Arts').width; const wx=830-(kw+aw)/2; txt('Kaleo ','260px "DM Serif Display"',wx,1830,'#ffffff'); txt('Arts','italic 260px "DM Serif Display"',wx+kw,1830,'#ffc83d');
+const X0=1550, maxW=W-260-X0;
+let fs=800; x.font=fs+'px "DM Serif Display"'; const p1='Sing. Dance. ', p2='Act.'; let w1=x.measureText(p1).width; x.font='italic '+fs+'px "DM Serif Display"'; let w2=x.measureText(p2).width; fs=Math.floor(fs*maxW/(w1+w2));
+x.font=fs+'px "DM Serif Display"'; w1=x.measureText(p1).width; txt(p1,fs+'px "DM Serif Display"',X0,1100,'#ffffff'); txt(p2,'italic '+fs+'px "DM Serif Display"',X0+w1,1100,'#ffc83d');
+const T1=335,T2=370; x.font='500 '+T1+'px "Space Grotesk"'; const t1='Enroll today at', t1w=x.measureText(t1).width; x.font='700 '+T2+'px "Space Grotesk"'; const t2='kaleoarts.org', t2w=x.measureText(t2).width;
+const gap=140,padx=200, ph=600, py0=1500, base=py0+ph/2+0.34*T2; txt(t1,'500 '+T1+'px "Space Grotesk"',X0,base,'#ffffff'); const px0=X0+t1w+gap;
+x.shadowColor='rgba(8,25,80,.4)'; x.shadowBlur=40; x.shadowOffsetY=18; x.fillStyle='#ffc23d'; x.beginPath(); x.roundRect(px0,py0,t2w+2*padx,ph,ph/2); x.fill(); x.shadowColor='transparent'; x.fillStyle='#0b1f4d'; x.font='700 '+T2+'px "Space Grotesk"'; x.fillText(t2,px0+padx,base);
+document.getElementById('st').textContent='Ready. Click the button to download the full-size PNG.';
+document.getElementById('dl').onclick=function(){cv.toBlob(function(b){const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='kaleo-parade-banner-christmas-2x6ft-7200x2400.png'; document.body.appendChild(a); a.click();},'image/png');};
+})();
+</script>
+</body></html>
