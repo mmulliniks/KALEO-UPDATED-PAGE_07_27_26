@@ -24,24 +24,24 @@
   const navHTML = `
   <nav class="nav" id="nav">
     <div class="nav-inner">
-      <a class="nav-logo" href="index.html"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="nav-logo-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
+      <a class="nav-logo" href="/"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="nav-logo-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
       <div class="nav-links">
         <div class="nav-dd">
-          <a class="nav-dd-trigger${progCur?' current':''}" href="classes.html" aria-haspopup="true">Programs <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a class="nav-dd-trigger${progCur?' current':''}" href="/classes" aria-haspopup="true">Programs <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
           <div class="nav-dd-menu">
-            <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
-            <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
-            <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
-            <a href="private-lessons.html"${cur('private')}>Lessons</a>
-            <a href="classes.html"${cur('classes')}>All classes</a>
+            <a href="/kaleo-kids"${cur('kaleo-kids')}>Kaleo Kids</a>
+            <a href="/kazoo"${cur('kazoo')}>Kazoo</a>
+            <a href="/songwriters"${cur('songwriters')}>Songwriters</a>
+            <a href="/private-lessons"${cur('private')}>Lessons</a>
+            <a href="/classes"${cur('classes')}>All classes</a>
           </div>
         </div>
-        <a href="schedule.html"${cur('schedule')}>Schedule</a>
-        <a href="spark-camp.html"${cur('spark-camp')}>Camp</a>
-        <a href="about.html"${cur('about')}>About</a>
-        <a href="faq.html"${cur('faq')}>FAQ</a>
-  <a href="give.html"${cur('give')}>Give</a>
-        <a class="nav-cta" href="enroll.html">Enroll</a>
+        <a href="/schedule"${cur('schedule')}>Schedule</a>
+        <a href="/spark-camp"${cur('spark-camp')}>Camp</a>
+        <a href="/about"${cur('about')}>About</a>
+        <a href="/faq"${cur('faq')}>FAQ</a>
+  <a href="/give"${cur('give')}>Give</a>
+        <a class="nav-cta" href="/enroll">Enroll</a>
       </div>
     </div>
   </nav>
@@ -57,18 +57,18 @@
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-inner">
       <div class="mobile-menu-eye">Programs</div>
-      <a href="kaleo-kids.html"${cur('kaleo-kids')}>Kaleo Kids</a>
-      <a href="kazoo.html"${cur('kazoo')}>Kazoo</a>
-      <a href="songwriters.html"${cur('songwriters')}>Songwriters</a>
-      <a href="classes.html"${cur('classes')}>Classes</a>
-      <a href="schedule.html"${cur('schedule')}>Schedule</a>
-      <a href="private-lessons.html"${cur('private')}>Private Lessons</a>
-      <a href="spark-camp.html"${cur('spark-camp')}>Summer Camp</a>
+      <a href="/kaleo-kids"${cur('kaleo-kids')}>Kaleo Kids</a>
+      <a href="/kazoo"${cur('kazoo')}>Kazoo</a>
+      <a href="/songwriters"${cur('songwriters')}>Songwriters</a>
+      <a href="/classes"${cur('classes')}>Classes</a>
+      <a href="/schedule"${cur('schedule')}>Schedule</a>
+      <a href="/private-lessons"${cur('private')}>Private Lessons</a>
+      <a href="/spark-camp"${cur('spark-camp')}>Summer Camp</a>
       <div class="mobile-menu-eye">More</div>
-      <a href="about.html"${cur('about')}>About</a>
-      <a href="faq.html"${cur('faq')}>FAQ</a>
-  <a href="give.html"${cur('give')}>Give</a>
-      <a class="mobile-menu-cta" href="enroll.html">Enroll \u2192</a>
+      <a href="/about"${cur('about')}>About</a>
+      <a href="/faq"${cur('faq')}>FAQ</a>
+  <a href="/give"${cur('give')}>Give</a>
+      <a class="mobile-menu-cta" href="/enroll">Enroll \u2192</a>
     </div>
   </div>`;
 
@@ -78,27 +78,27 @@
     <div class="wrap-lg">
       <div class="footer-top">
         <div>
-          <a class="footer-brand" href="index.html" aria-label="Back to Kaleo Arts homepage" style="text-decoration: none; color: inherit;"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="footer-brand-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
+          <a class="footer-brand" href="/" aria-label="Back to Kaleo Arts homepage" style="text-decoration: none; color: inherit;"><picture><source srcset="assets/img/logo-kaleo-mark.webp" type="image/webp"/><img class="footer-brand-mark" src="assets/img/logo-kaleo-mark.png" width="492" height="530" alt=""/></picture>Kaleo <em>Arts</em></a>
           <p class="footer-tag">Where creativity shines, &amp; everyone belongs. Oakland Township, MI · Est. 2005.</p>
         </div>
         <div class="footer-col">
           <h4>Programs</h4>
-          <a href="kaleo-kids.html">Kaleo Kids</a>
-          <a href="kazoo.html">Kazoo</a>
-          <a href="songwriters.html">Songwriters</a>
-          <a href="classes.html">Classes</a>
-          <a href="schedule.html">Schedule</a>
-          <a href="private-lessons.html">Private Lessons</a>
-          <a href="spark-camp.html">Summer Camp</a>
+          <a href="/kaleo-kids">Kaleo Kids</a>
+          <a href="/kazoo">Kazoo</a>
+          <a href="/songwriters">Songwriters</a>
+          <a href="/classes">Classes</a>
+          <a href="/schedule">Schedule</a>
+          <a href="/private-lessons">Private Lessons</a>
+          <a href="/spark-camp">Summer Camp</a>
         </div>
         <div class="footer-col">
           <h4>More</h4>
-          <a href="about.html">About</a>
-          <a href="faq.html">FAQ</a>
-  <a href="give.html">Give</a>
-          <a href="enroll.html">Enroll</a>
+          <a href="/about">About</a>
+          <a href="/faq">FAQ</a>
+  <a href="/give">Give</a>
+          <a href="/enroll">Enroll</a>
           <a href="https://g.page/r/CQpWBNSkI0EwEBM/review" target="_blank" rel="noopener">Leave a Review</a>
-          <a href="share.html">Share the Invitation</a>
+          <a href="/share">Share the Invitation</a>
         </div>
         <div class="footer-col footer-contact">
           <h4>Visit &amp; Contact</h4>
@@ -121,7 +121,7 @@
       <div class="footer-fine">
         <span>© 2026 Kaleo Arts</span>
         <span>Est. 2005 · Oakland Township, MI</span>
-        <span><a href="privacy-policy.html" style="color:inherit; text-decoration: underline; text-decoration-color: var(--rule);">Privacy Policy</a></span>
+        <span><a href="/privacy-policy" style="color:inherit; text-decoration: underline; text-decoration-color: var(--rule);">Privacy Policy</a></span>
       </div>
     </div>
   </footer>`;
@@ -280,7 +280,7 @@
       +       '<span class="eb-popup-eyebrow">§ Fall enrollment</span>'
       +       '<h2 class="eb-popup-title" id="fall-popup-title">Kaleo fall session is off to a great start&hellip; <em>and there is still time to join!</em></h2>'
       +       '<div class="eb-popup-actions">'
-      +         '<a class="btn btn-primary" href="enroll.html" id="fall-popup-enroll">Enroll today'
+      +         '<a class="btn btn-primary" href="/enroll" id="fall-popup-enroll">Enroll today'
       +           '<svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>'
       +         '</a>'
       +         '<button class="btn btn-secondary" id="fall-popup-dismiss">Maybe later</button>'
@@ -349,7 +349,7 @@
       +       '<p style="margin:0 0 18px; line-height:1.5;">650+ kids a week in Pontiac Public Schools, plus scholarships for any family in need. Your gift is tax-deductible.</p>'
       +       '<div class="eb-popup-actions">'
       +         '<a class="btn btn-primary" href="https://form-renderer-app.donorperfect.io/give/abide-ministries-inc/kaleo-arts" target="_blank" rel="noopener" onclick="document.getElementById(\'give-popup-close\').click();">Give now</a>'
-      +         '<a class="give-popup-more" href="give.html" onclick="document.getElementById(\'give-popup-close\').click();" style="align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.85;">Learn more</a>'
+      +         '<a class="give-popup-more" href="/give" onclick="document.getElementById(\'give-popup-close\').click();" style="align-self:center;text-decoration:underline;text-underline-offset:4px;font-size:15px;opacity:.85;">Learn more</a>'
       +       '</div>'
       +     '</div>'
       +   '</div>'
@@ -473,7 +473,7 @@
       +       '<p class="eb-popup-body">Our special promotional rate this session: <strong>20% off every class you add</strong>. More Kaleo for your whole family!</p>'
       +       '<p class="eb-popup-fine" style="margin:-6px 0 18px; font-size:12px; line-height:1.45; opacity:.7;">Your highest-priced class is full price; every class after that is 20% off. Discount does not apply to private lessons, semi-private lessons, art classes, camps, registration fees or other non-tuition fees.</p>'
       +       '<div class="eb-popup-actions">'
-      +         '<a class="btn btn-primary" href="schedule.html" id="promo-popup-view">View the schedule'
+      +         '<a class="btn btn-primary" href="/schedule" id="promo-popup-view">View the schedule'
       +           '<svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>'
       +         '</a>'
       +         '<button class="btn btn-secondary" id="promo-popup-dismiss">Maybe later</button>'
@@ -545,7 +545,7 @@
       +       '<h2 class="eb-popup-title" id="eb-popup-title"><em>Hey-Yo!</em> Kaleo Early bird pricing ends <strong>Aug 25</strong>.</h2>'
       +       '<p class="eb-popup-body">Register by Aug 25 and save — <strong>$100 off</strong> Kaleo Kids &amp; Songwriters, plus <strong>no registration fees</strong> on any program.</p>'
       +       '<div class="eb-popup-actions">'
-      +         '<a class="btn btn-primary" href="enroll.html" id="eb-popup-enroll">Enroll now'
+      +         '<a class="btn btn-primary" href="/enroll" id="eb-popup-enroll">Enroll now'
       +           '<svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>'
       +         '</a>'
       +         '<button class="btn btn-secondary" id="eb-popup-dismiss">Maybe later</button>'
