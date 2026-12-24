@@ -1,3 +1,19 @@
+# Canonical URLs: every page lives at its clean address (no .html). Old .html links 301 to the clean version.
+# Query strings (gclid, utm_*) are preserved by Netlify. Keep these permanently. Add a line here for any new page.
+/index.html               /                  301!
+/about.html               /about              301!
+/classes.html             /classes            301!
+/faq.html                 /faq                301!
+/give.html                /give               301!
+/kaleo-kids.html          /kaleo-kids         301!
+/kazoo.html               /kazoo              301!
+/privacy-policy.html      /privacy-policy     301!
+/private-lessons.html     /private-lessons    301!
+/schedule.html            /schedule           301!
+/share.html               /share              301!
+/songwriters.html         /songwriters        301!
+/spark-camp.html          /spark-camp         301!
+
 # TEMPORARY: Enroll page is being rebuilt. Send Enroll to Classes. Remove these two lines when the new Enroll page is ready.
 /enroll       /classes   302!
 /enroll.html  /classes   302!

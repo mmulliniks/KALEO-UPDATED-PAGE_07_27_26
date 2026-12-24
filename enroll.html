@@ -18,7 +18,7 @@ function gtag_report_conversion(url) {
   return false;
 }
 function kaleoPrivateLessonsRedirect() {
-var target = window.innerWidth <= 720 ? 'private-lessons.html#offer-begin' : 'private-lessons.html#offer';
+var target = window.innerWidth <= 720 ? '/private-lessons#offer-begin' : '/private-lessons#offer';
 window.location = target;
 return false;
 }
@@ -110,9 +110,9 @@ return false;
   <div class="wrap">
     <span class="plate-label reveal">Pick a program</span>
     <h2 class="section-h reveal r-d1">Six <em>ways</em><br/>to join.</h2>
-    <p class="section-lede reveal r-d2" style="margin-top:20px;">Stack classes, save 20%. Your highest-priced class is full price, and every class after that is 20% off. <a href="schedule.html#tuition" style="text-decoration:underline;text-underline-offset:3px;">See how it works.</a></p>
+    <p class="section-lede reveal r-d2" style="margin-top:20px;">Stack classes, save 20%. Your highest-priced class is full price, and every class after that is 20% off. <a href="/schedule#tuition" style="text-decoration:underline;text-underline-offset:3px;">See how it works.</a></p>
     <div class="reveal r-d2" style="margin:24px 0 48px;">
-      <a class="btn btn-primary" href="schedule.html">View weekly schedule
+      <a class="btn btn-primary" href="/schedule">View weekly schedule
         <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h12m-4-4l4 4-4 4"/></svg>
       </a>
     </div>
@@ -124,7 +124,7 @@ return false;
 <div class="p-grade">K–5th grade</div>
 <div class="p-price">Register</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="kaleo-kids.html">Learn more</a>
+<a class="p-btn p-btn-secondary" href="/kaleo-kids">Learn more</a>
 <a class="p-btn p-btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes?programs=58" target="_blank" rel="noopener" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes?programs=58'); return false;">Register</a>
 </div>
 </div>
@@ -135,7 +135,7 @@ return false;
 <div class="p-grade">Ages 3–6</div>
 <div class="p-price">Register</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="kazoo.html">Learn more</a>
+<a class="p-btn p-btn-secondary" href="/kazoo">Learn more</a>
 <a class="p-btn p-btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes?programs=17" target="_blank" rel="noopener" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes?programs=17'); return false;">Register</a>
 </div>
 </div>
@@ -146,7 +146,7 @@ return false;
 <div class="p-grade">M.S.–H.S.</div>
 <div class="p-price">Register</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="songwriters.html">Learn more</a>
+<a class="p-btn p-btn-secondary" href="/songwriters">Learn more</a>
 <a class="p-btn p-btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes?programs=62" target="_blank" rel="noopener" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes?programs=62'); return false;">Register</a>
 </div>
 </div>
@@ -157,7 +157,7 @@ return false;
 <div class="p-grade">All ages</div>
 <div class="p-price">Register</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="classes.html">Learn more</a>
+<a class="p-btn p-btn-secondary" href="/classes">Learn more</a>
 <a class="p-btn p-btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes?programs=59" target="_blank" rel="noopener" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes?programs=59'); return false;">Register</a>
 </div>
 </div>
@@ -168,8 +168,8 @@ return false;
 <div class="p-grade">All ages</div>
 <div class="p-price">Register</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="private-lessons.html">Learn more</a>
-<a class="p-btn p-btn-primary" href="private-lessons.html#offer" onclick="return kaleoPrivateLessonsRedirect();">Register</a>
+<a class="p-btn p-btn-secondary" href="/private-lessons">Learn more</a>
+<a class="p-btn p-btn-primary" href="/private-lessons#offer" onclick="return kaleoPrivateLessonsRedirect();">Register</a>
 </div>
 </div>
       <div class="program-row reveal">
@@ -179,7 +179,7 @@ return false;
 <div class="p-grade">K–6th grade</div>
 <div class="p-price">Summer only</div>
 <div class="p-actions">
-<a class="p-btn p-btn-secondary" href="spark-camp.html">Learn more</a>
+<a class="p-btn p-btn-secondary" href="/spark-camp">Learn more</a>
 <a class="p-btn p-btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes" target="_blank" rel="noopener" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes'); return false;">Register</a>
 </div>
 </div>
@@ -199,7 +199,7 @@ return false;
         <a class="btn btn-primary" href="https://portal.iclasspro.com/kaleoarts/classes" target="_blank" rel="noopener" aria-label="Open registration" onclick="gtag_report_conversion('https://portal.iclasspro.com/kaleoarts/classes'); return false;">Register now
           <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h12m-4-4l4 4-4 4"/></svg>
         </a>
-        <a class="btn btn-secondary" href="schedule.html">View weekly schedule &amp; tuition</a>
+        <a class="btn btn-secondary" href="/schedule">View weekly schedule &amp; tuition</a>
       </div>
       <div class="iclass-hint">Opens portal.iclasspro.com/kaleoarts in a new tab</div>
     </div>
