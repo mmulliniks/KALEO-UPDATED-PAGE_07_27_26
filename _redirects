@@ -18,6 +18,10 @@
 /enroll       /classes   302!
 /enroll.html  /classes   302!
 
+# Short links for Nextdoor posts (tracked, temporary 302 so destinations can change). Keep the utm tags on the destination so GA4 records Nextdoor as the source.
+/nd     https://kaleoarts.org/?utm_source=nextdoor&utm_medium=social&utm_campaign=winter2027&utm_content=page   302
+/trial  https://kaleoarts.org/schedule?utm_source=nextdoor&utm_medium=social&utm_campaign=winter2027&utm_content=trialweek   302
+
 /kaleokids    /kaleo-kids   301
 /spark        /spark-camp   301
 /music        /             301
