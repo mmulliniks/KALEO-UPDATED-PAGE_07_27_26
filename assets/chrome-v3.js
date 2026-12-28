@@ -98,7 +98,6 @@
   <a href="/give">Give</a>
           <a href="/enroll">Enroll</a>
           <a href="https://g.page/r/CQpWBNSkI0EwEBM/review" target="_blank" rel="noopener">Leave a Review</a>
-          <a href="/share">Share the Invitation</a>
         </div>
         <div class="footer-col footer-contact">
           <h4>Visit &amp; Contact</h4>
