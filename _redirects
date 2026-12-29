@@ -26,7 +26,7 @@
 # Short links for Facebook and Instagram (tracked, temporary 302). Keep the utm tags on the destination so GA4 records the source.
 /fb     https://kaleoarts.org/?utm_source=facebook&utm_medium=social&utm_campaign=winter2027&utm_content=page   302
 /fbg    https://kaleoarts.org/schedule?utm_source=facebook&utm_medium=group&utm_campaign=winter2027   302
-/fba    https://kaleoarts.org/schedule?utm_source=facebook&utm_medium=paid&utm_campaign=winter2027   302
+/fba    https://kaleoarts.org/?utm_source=facebook&utm_medium=paid&utm_campaign=winter2027   302
 /ig     https://kaleoarts.org/?utm_source=instagram&utm_medium=social&utm_campaign=winter2027   302
 
 /kaleokids    /kaleo-kids   301
